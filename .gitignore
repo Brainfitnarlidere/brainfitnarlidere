@@ -1,0 +1,7 @@
+# Müşteri/lead verileri asla repoya girmesin (KVKK)
+emails.csv
+leads_backup.txt
+database.xlsx
+form.xlsx
+*.xlsx
+.DS_Store
