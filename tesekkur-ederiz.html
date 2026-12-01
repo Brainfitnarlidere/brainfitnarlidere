@@ -171,5 +171,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <footer class="footer" style="background: transparent; border-top: none; justify-content: center;">
     <p style="color: var(--muted); font-size: 14px;">© 2024 BrainFit Studio İzmir. Tüm hakları saklıdır.</p>
   </footer>
+  <!-- Google Ads dönüşümü: WhatsApp ve telefon tıklaması -->
+  <script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18038197273/yOOCCICngcMdEJmYpJlD',
+      'value': 1.0,
+      'currency': 'TRY',
+      'transport_type': 'beacon'
+    });
+  });
+  </script>
 </body>
 </html>
