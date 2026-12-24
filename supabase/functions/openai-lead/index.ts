@@ -1,4 +1,6 @@
-// Başvuru kaydedildikten sonra OpenAI Conversions API'ye lead_created gönderir.
+// OpenAI Conversions API'ye iki olay gönderir:
+//   lead_created          -> site, başvuru kaydedilince çağırır
+//   appointment_scheduled -> leads.appointment_at doldurulunca veritabanı tetikleyicisi çağırır
 // Doküman: https://developers.openai.com/ads/conversions-api
 //
 // Gerekli secret: OPENAI_ADS_API_KEY (yalnızca Supabase Secrets'ta durur)
@@ -11,7 +13,8 @@ const SITE = "https://brainfitnarlidere.com";
 const MAX_AGE_MS = 15 * 60 * 1000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type Lead = { id: string; created_at: string; phone?: string | null; email?: string | null };
+type Lead = { id: string; created_at: string; phone?: string | null; email?: string | null;
+  appointment_at?: string | null; oppref?: string | null; obref?: string | null };
 
 async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -31,7 +34,7 @@ function reference(value: unknown): string | undefined {
 
 async function findLead(id: string): Promise<Lead | null> {
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const url = `${Deno.env.get("SUPABASE_URL")}/rest/v1/leads?id=eq.${id}&select=id,created_at,phone,email`;
+  const url = `${Deno.env.get("SUPABASE_URL")}/rest/v1/leads?id=eq.${id}&select=id,created_at,phone,email,appointment_at,oppref,obref`;
   const res = await fetch(url, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
   if (!res.ok) throw new Error(`leads okunamadı: ${res.status}`);
   return (await res.json())[0] ?? null;
@@ -57,7 +60,6 @@ async function send(event: unknown): Promise<Response> {
 
 export async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") return new Response(null, { status: 405 });
-  if (req.headers.get("origin") !== SITE) return new Response(null, { status: 403 });
 
   let body: Record<string, unknown>;
   try {
@@ -67,6 +69,9 @@ export async function handler(req: Request): Promise<Response> {
   } catch {
     return new Response(null, { status: 400 });
   }
+  const isAppointment = body.event === "appointment_scheduled";
+  // Randevu isteği veritabanından gelir, tarayıcıdaki gibi Origin başlığı taşımaz
+  if (!isAppointment && req.headers.get("origin") !== SITE) return new Response(null, { status: 403 });
   const leadId = body.lead_id;
   if (typeof leadId !== "string" || !UUID.test(leadId)) return new Response(null, { status: 400 });
 
@@ -74,10 +79,16 @@ export async function handler(req: Request): Promise<Response> {
     const lead = await findLead(leadId);
     if (!lead) return new Response(null, { status: 404 });
     const createdAt = Date.parse(lead.created_at);
-    if (Date.now() - createdAt > MAX_AGE_MS) return new Response(null, { status: 410 });
+    const oppref = reference(isAppointment ? lead.oppref : body.oppref);
+    const obref = reference(isAppointment ? lead.obref : body.obref);
+    if (isAppointment) {
+      // Randevusu olmayan ya da çerezleri reddetmiş kişi için olay gönderilmez
+      if (!lead.appointment_at || (!oppref && !obref)) return new Response(null, { status: 409 });
+    } else if (Date.now() - createdAt > MAX_AGE_MS) {
+      return new Response(null, { status: 410 });
+    }
 
     const user: Record<string, unknown> = {};
-    const obref = reference(body.obref);
     if (obref) user.obref = obref;
     if (Deno.env.get("OPENAI_ADS_SEND_CONTACT") === "true") {
       const phone = lead.phone ? normalizePhone(lead.phone) : null;
@@ -87,12 +98,12 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const res = await send({
-      id: lead.id, // tarayıcı pixel'i de aynı event_id'yi kullanır
-      type: "lead_created",
-      timestamp_ms: createdAt,
-      oppref: reference(body.oppref),
-      source_url: `${SITE}/`,
-      action_source: "web",
+      // lead_created için tarayıcı pixel'i de aynı event_id'yi kullanır
+      id: isAppointment ? `${lead.id}-appointment` : lead.id,
+      type: isAppointment ? "appointment_scheduled" : "lead_created",
+      timestamp_ms: isAppointment ? Date.now() : createdAt,
+      oppref,
+      ...(isAppointment ? { action_source: "phone_call" } : { action_source: "web", source_url: `${SITE}/` }),
       user,
       data: { type: "customer_action" },
     });

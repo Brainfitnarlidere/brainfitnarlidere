@@ -185,13 +185,22 @@ function readCookie(name) {
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
 
+// OpenAI reklam eşleştirme kodları; ziyaretçi çerezleri reddettiyse boş döner
+function openaiRefs() {
+  try {
+    if (localStorage.getItem('bf_cookie_choice_v1') === 'rejected') return {};
+  } catch (e) { return {}; }
+  return { oppref: readCookie('__oppref'), obref: readCookie('__obref') };
+}
+
 // Başvuruyu OpenAI Ads'e bildirir. Buradaki bir hata formu asla engellememeli.
 function reportLead(leadId) {
   try {
     if (localStorage.getItem('bf_cookie_choice_v1') === 'rejected') return;
     sessionStorage.setItem('bf_lead_event_id', leadId); // teşekkür sayfasındaki pixel kullanır
+    var refs = openaiRefs();
     navigator.sendBeacon(SUPABASE_URL + '/functions/v1/openai-lead', JSON.stringify({
-      lead_id: leadId, oppref: readCookie('__oppref'), obref: readCookie('__obref')
+      lead_id: leadId, oppref: refs.oppref, obref: refs.obref
     }));
   } catch (e) { console.error('OpenAI bildirimi gönderilemedi', e); }
 }
@@ -210,6 +219,10 @@ async function onFormSub(e) {
   // Kayıt kimliği, OpenAI'da tarayıcı ve sunucu olaylarının tek dönüşüm sayılmasını sağlar
   var leadId = window.crypto && crypto.randomUUID ? crypto.randomUUID() : null;
   if (leadId) payload.id = leadId;
+  // Randevu alınırsa reklamla eşleştirmek için; çerezleri reddedenlerde boş kalır
+  var refs = openaiRefs();
+  if (refs.oppref) payload.oppref = refs.oppref;
+  if (refs.obref) payload.obref = refs.obref;
   try {
     var sb = getSB();
     if (sb) {
