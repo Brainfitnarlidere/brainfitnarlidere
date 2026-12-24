@@ -33,12 +33,14 @@ var SITE_DATA = {
     "Ölçme - değerlendirme ve gelişim görüşmesi"
   ],
   faq: [
-    { q: "Çocuğum neden derslerde motivasyonsuz görünüyor?", a: "Bunun birden fazla nedeni olabilir: konunun zor gelmesi, çabuk dağılmak ya da hata yapmaktan çekinmek gibi." },
-    { q: "İçsel ve dışsal motivasyon farkı ne?", a: "İçsel motivasyon merak ve öğrenme isteğinden, dışsal motivasyon ödül/not gibi etkenlerden gelir." },
-    { q: "İlkokula hazır mı, nasıl anlarım?", a: "Rutinleri takip edebilme, duygularını yönetme, kısa süre odaklanma temel göstergelerdir." },
-    { q: "Okula hazırlığa ne zaman başlamalıyım?", a: "Okul öncesi yıllar en verimli dönemdir." },
-    { q: "CognitiveMAP nedir?", a: "Öğrenme becerilerinin profilini çıkarır, kişiye özel plan için kullanılır." },
-    { q: "Utangaç çocuk okulda zorlanır mı?", a: "Zorunlu değil; sosyal rol oyunları ve duygu kelime hazinesi adaptasyonu hızlandırır." }
+    { q: "Çocuğum neden derslerde motivasyonsuz görünüyor?", a: "Bunun birden fazla nedeni olabilir: konunun zor gelmesi, çabuk dağılmak ya da hata yapmaktan çekinmek gibi. Biz önce öğrenme becerilerinin profilini çıkarıp hangi becerilere çalışacağımızı birlikte belirliyoruz." },
+    { q: "İçsel ve dışsal motivasyon farkı ne?", a: "İçsel motivasyon merak ve öğrenme isteğinden, dışsal motivasyon ödül/not gibi etkenlerden gelir; ikisinin dengesi öğrenmeyi destekler." },
+    { q: "İlkokula hazır mı, nasıl anlarım?", a: "Rutinleri takip edebilme, duygularını ifade etme, kısa süre odaklanabilme ve akranlarıyla iletişim temel göstergelerdir. CognitiveMAP ile okula hazırlık becerilerine birlikte bakabiliriz." },
+    { q: "Okula hazırlığa ne zaman başlamalıyım?", a: "Okul öncesi yıllar iyi bir başlangıç dönemidir; BrainFit Baby ve Scholar programları oyun temelli egzersizlerle temel becerileri destekler." },
+    { q: "Dikkat ve odaklanma becerileri çalışarak geliştirilebilir mi?", a: "Programımızda dikkat ve odaklanma becerileri üzerinde düzenli egzersizlerle çalışıyoruz; sonuçlar kişiden kişiye değişir. BrainFit bir eğitim merkezidir, tıbbi tanı veya tedavi hizmeti vermez. Sağlıkla ilgili bir sorunuz varsa doktorunuza danışın." },
+    { q: "Kullandığınız programlar araştırıldı mı?", a: "Programlarımızdan Fast ForWord, aralarında Stanford, MIT ve Harvard Tıp Fakültesi'nden araştırmacıların da bulunduğu ekiplerin hakemli dergilerde yayımlanan çalışmalarında incelenmiştir. Bu, üniversitelerin programı onayladığı anlamına gelmez. Sonuçlar çalışmadan çalışmaya ve kişiden kişiye değişir. Kaynaklar: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC151431/\" target=\"_blank\" rel=\"noopener\" class=\"consent-link\">PNAS, 2003</a>, <a href=\"https://pubmed.ncbi.nlm.nih.gov/17943007/\" target=\"_blank\" rel=\"noopener\" class=\"consent-link\">Restorative Neurology and Neuroscience, 2007</a>, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3061204/\" target=\"_blank\" rel=\"noopener\" class=\"consent-link\">Journal of Child Psychology and Psychiatry, 2011</a>." },
+    { q: "CognitiveMAP nedir?", a: "Görsel, işitsel, dikkat-hafıza, hareket ve duygu düzenleme becerilerinin profilini çıkaran bir eğitim değerlendirmesidir. Tıbbi bir test değildir; kişiye özel egzersiz planını hazırlamak için kullanılır." },
+    { q: "Utangaç çocuk okulda zorlanır mı?", a: "Her utangaç çocuk zorlanmaz; bazı çocukların ısınmak için daha çok zamana ihtiyacı olur. Programımızda duygularını ifade etme ve özgüven becerileri üzerinde de çalışıyoruz." }
   ]
 };
 
