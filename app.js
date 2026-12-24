@@ -179,6 +179,23 @@ function formatPh(val) {
   return p.filter(function(x){ return x; }).join(' ').trim();
 }
 
+function readCookie(name) {
+  var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  if (!m) return undefined;
+  try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+}
+
+// Başvuruyu OpenAI Ads'e bildirir. Buradaki bir hata formu asla engellememeli.
+function reportLead(leadId) {
+  try {
+    if (localStorage.getItem('bf_cookie_choice_v1') === 'rejected') return;
+    sessionStorage.setItem('bf_lead_event_id', leadId); // teşekkür sayfasındaki pixel kullanır
+    navigator.sendBeacon(SUPABASE_URL + '/functions/v1/openai-lead', JSON.stringify({
+      lead_id: leadId, oppref: readCookie('__oppref'), obref: readCookie('__obref')
+    }));
+  } catch (e) { console.error('OpenAI bildirimi gönderilemedi', e); }
+}
+
 async function onFormSub(e) {
   e.preventDefault();
   var f = e.target;
@@ -190,11 +207,15 @@ async function onFormSub(e) {
   var btn = f.querySelector('button[type="submit"]');
   if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor...'; }
   var payload = { name: f.name.value, phone: f.phone.value, email: f.email.value, city: f.city.value, applicant_type: f.applicantType.value };
+  // Kayıt kimliği, OpenAI'da tarayıcı ve sunucu olaylarının tek dönüşüm sayılmasını sağlar
+  var leadId = window.crypto && crypto.randomUUID ? crypto.randomUUID() : null;
+  if (leadId) payload.id = leadId;
   try {
     var sb = getSB();
     if (sb) {
       var res = await sb.from('leads').insert([payload]);
       if (res.error) throw res.error;
+      if (leadId) reportLead(leadId);
       
       // Redirect to thank you page for Google Ads conversion tracking
       window.location.href = 'tesekkur-ederiz.html';

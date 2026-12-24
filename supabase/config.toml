@@ -1,0 +1,4 @@
+# Tarayıcı bu fonksiyonu sendBeacon ile çağırır; sendBeacon yetki başlığı gönderemez.
+# Güvenlik: fonksiyon yalnızca leads tablosunda yeni oluşmuş, gerçek bir kayıt için olay gönderir.
+[functions.openai-lead]
+verify_jwt = false
