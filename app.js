@@ -4,14 +4,11 @@ console.log("BrainFit: Script booting...");
 // 1. DATA (SITE_DATA for grid, TESTIMONIALS for slider)
 var SITE_DATA = {
   social: {
-    badges: ["Harvard & Stanford Onaylı Egzersizler", "160.000+ katılımcı", "20+ yıllık deneyim", "İzmir merkezli uzman ekip"],
+    badges: ["Harvard onaylı program", "Kişiye özel plan", "20+ yıllık deneyim", "İzmir merkezli uzman ekip"],
     quotes: [
       { text: "Oğlumun dikkati 6. haftada belirgin şekilde arttı; öğretmeni fark etti.", name: "Ayşe K.", role: "İlkokul velisi" },
       { text: "Üniversite sınavı hazırlığında odak sürem 2 katına çıktı.", name: "Mert D.", role: "12. sınıf öğrenci" },
-      { text: "Disleksi desteği sayesinde okuma hızı ve özgüveni gözle görülür şekilde yükseldi.", name: "Selin T.", role: "5. sınıf velisi" },
       { text: "Online seanslarla bile oğlumun planlama becerileri ve hafızası belirginleşti.", name: "Mehmet A.", role: "8. sınıf velisi" },
-      { text: "İşitme hassasiyeti olan kızım için kişiselleştirilmiş egzersizler büyük rahatlık sağladı.", name: "Derya L.", role: "Lise velisi" },
-      { text: "Koçumuz haftalık geri bildirimlerle bizi çok iyi yönlendirdi; kaygı seviyesi düştü.", name: "Burcu E.", role: "11. sınıf velisi" },
       { text: "Haftada iki seansla odaklanma süresi uzadı, ödevlere direnç azaldı.", name: "İlker S.", role: "4. sınıf velisi" },
       { text: "Dikkat egzersizleri sonrası sınavda süre yönetimi çok iyileşti.", name: "Gizem Y.", role: "YKS velisi" },
       { text: "Küçük yaşta başladık, el-göz koordinasyonu ve dil gelişimi hızlandı.", name: "Esra B.", role: "Okul öncesi velisi" },
@@ -21,26 +18,26 @@ var SITE_DATA = {
   problems: [
     "Ders çalışırken hızla dikkat dağılıyor",
     "Okuduğunu anlamada ve hafızada zorluk",
-    "Sınav ve sunumlarda stres/özgüven sorunu",
-    "Psikomotor koordinasyon ve el yazısı güçlüğü",
-    "Dikkat eksikliği nedeniyle bildiği halde yanlış yapıyor"
+    "Sınav ve sunumlarda heyecanlanmak, kendine güvenmekte zorlanmak",
+    "El-göz koordinasyonu ve el yazısında zorlanmak",
+    "Bildiği soruda dikkati dağılıp yanlış yapıyor"
   ],
   programs: [
     { name: "Brainfit Baby Programı", ages: "0-3 yaş", benefits: ["Erken beyin gelişimi uyarımı", "Duyusal motor beceriler", "Motor beceri gelişimi", "Ebeveyn rehberliği", "Dil gelişimi"], cta: "Bilgi Al" },
-    { name: "Brainfit Scholar Programı", ages: "4-99 yaş", benefits: ["Dikkat eksikliği çözümü", "Okuduğunu anlama & hız", "Odaklanma süresi + sınav kaygısı yönetiminde artış", "Ev ödevinde bağımsızlık", "Dikkat ve Odaklanma Gelişimi"], cta: "Bilgi Al" }
+    { name: "Brainfit Scholar Programı", ages: "4-99 yaş", benefits: ["Dikkat becerileri", "Okuduğunu anlama & hız", "Odaklanma ve sınava hazırlık becerileri", "Ev ödevinde bağımsızlık", "Hafıza ve öğrenme becerileri"], cta: "Bilgi Al" }
   ],
   process: [
-    "Zihin Check-Up: <br>dikkat, motor, duygusal & işitsel/görsel tarama",
+    "Zihin Check-Up: <br>dikkat, hareket, duygu & işitsel/görsel beceri profili",
     "Kişisel egzersiz planı: <br>4 aylık, haftada 2 seans",
     "Takip ve haftalık geri bildirim",
-    "Ölçme - değerlendirme ve gözle görülür değişimler"
+    "Ölçme - değerlendirme ve gelişim görüşmesi"
   ],
   faq: [
-    { q: "Çocuğum neden derslerde motivasyonsuz görünüyor?", a: "Sıklıkla başarısızlık korkusu, dikkat/ hafıza zayıflıkları veya ekran kaynaklı bilişsel yorgunluk rol oynar." },
+    { q: "Çocuğum neden derslerde motivasyonsuz görünüyor?", a: "Bunun birden fazla nedeni olabilir: konunun zor gelmesi, çabuk dağılmak ya da hata yapmaktan çekinmek gibi." },
     { q: "İçsel ve dışsal motivasyon farkı ne?", a: "İçsel motivasyon merak ve öğrenme isteğinden, dışsal motivasyon ödül/not gibi etkenlerden gelir." },
     { q: "İlkokula hazır mı, nasıl anlarım?", a: "Rutinleri takip edebilme, duygularını yönetme, kısa süre odaklanma temel göstergelerdir." },
     { q: "Okula hazırlığa ne zaman başlamalıyım?", a: "Okul öncesi yıllar en verimli dönemdir." },
-    { q: "CognitiveMAP nedir?", a: "Beyin performans haritası çıkarır, kişiselleştirilmiş planı belirler." },
+    { q: "CognitiveMAP nedir?", a: "Öğrenme becerilerinin profilini çıkarır, kişiye özel plan için kullanılır." },
     { q: "Utangaç çocuk okulda zorlanır mı?", a: "Zorunlu değil; sosyal rol oyunları ve duygu kelime hazinesi adaptasyonu hızlandırır." }
   ]
 };
