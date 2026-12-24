@@ -4,7 +4,7 @@ console.log("BrainFit: Script booting...");
 // 1. DATA (SITE_DATA for grid, TESTIMONIALS for slider)
 var SITE_DATA = {
   social: {
-    badges: ["Harvard onaylı program", "Kişiye özel plan", "20+ yıllık deneyim", "İzmir merkezli uzman ekip"],
+    badges: ["Üniversitelerde araştırılmış program", "Kişiye özel plan", "20+ yıllık deneyim", "İzmir merkezli uzman ekip"],
     quotes: [
       { text: "Oğlumun dikkati 6. haftada belirgin şekilde arttı; öğretmeni fark etti.", name: "Ayşe K.", role: "İlkokul velisi" },
       { text: "Üniversite sınavı hazırlığında odak sürem 2 katına çıktı.", name: "Mert D.", role: "12. sınıf öğrenci" },
