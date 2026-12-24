@@ -8,6 +8,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-MFJ4QZ7D');</script>
 <!-- End Google Tag Manager -->
+  <!-- OpenAI Ads (ChatGPT) Pixel -->
+<script>
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () {
+      q.q.push(arguments);
+    };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var f = d.getElementsByTagName(s)[0];
+    f.parentNode.insertBefore(js, f);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+  oaiq("init", { pixelId: "XZqMB2K9rSZUWJ2M3XvTue" });
+  oaiq("measure", "page_viewed", {
+    type: "contents",
+    contents: [{ id: "index", name: "Ana Sayfa", content_type: "page" }]
+  });
+</script>
+<!-- End OpenAI Ads Pixel -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18038197273"></script>
   <script>

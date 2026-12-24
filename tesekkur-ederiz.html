@@ -11,6 +11,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MFJ4QZ7D"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+  <!-- OpenAI Ads (ChatGPT) Pixel -->
+<script>
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () {
+      q.q.push(arguments);
+    };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var f = d.getElementsByTagName(s)[0];
+    f.parentNode.insertBefore(js, f);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+  oaiq("init", { pixelId: "XZqMB2K9rSZUWJ2M3XvTue" });
+  oaiq("measure", "page_viewed", {
+    type: "contents",
+    contents: [{ id: "tesekkur-ederiz", name: "Teşekkürler", content_type: "page" }]
+  });
+  oaiq("measure", "lead_created", { type: "customer_action" });
+</script>
+<!-- End OpenAI Ads Pixel -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18038197273"></script>
   <script>

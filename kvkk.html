@@ -1,7 +1,30 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <!-- OpenAI Ads (ChatGPT) Pixel -->
+<script>
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () {
+      q.q.push(arguments);
+    };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var f = d.getElementsByTagName(s)[0];
+    f.parentNode.insertBefore(js, f);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+  oaiq("init", { pixelId: "XZqMB2K9rSZUWJ2M3XvTue" });
+  oaiq("measure", "page_viewed", {
+    type: "contents",
+    contents: [{ id: "kvkk", name: "KVKK Aydınlatma Metni", content_type: "page" }]
+  });
+</script>
+<!-- End OpenAI Ads Pixel -->
+  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18038197273"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
