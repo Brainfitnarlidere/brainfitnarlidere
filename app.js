@@ -62,7 +62,6 @@ var TESTIMONIALS = [
 // 3. CONFIG
 var SUPABASE_URL = 'https://nthegxecvlonzzlleltn.supabase.co';
 var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aGVneGVjdmxvbnp6bGxlbHRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4Mzk0NTQsImV4cCI6MjA4OTQxNTQ1NH0.pGnDJMxPo9qgApXs8reTzKd6wqj8EQi9nz-LrXOevzM';
-var EMAIL_KEY = 'bf_email_captured_v1';
 var supabase_client = null;
 
 function getSB() {
@@ -203,50 +202,6 @@ async function onFormSub(e) {
   } catch (err) { console.error(err); alert('Hata oluştu.'); if (btn) { btn.disabled = false; btn.textContent = 'Formu Gönder'; } }
 }
 
-async function onEmailCaptureSub(e) {
-  e.preventDefault();
-  var f = e.target;
-  var email = f.email.value.trim().toLowerCase();
-  var btn = f.querySelector('button[type="submit"]');
-  if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor...'; }
-  
-  var payload = { 
-    name: 'Popup Kaydı', 
-    phone: '00000000000', 
-    email: email, 
-    city: 'Popup', 
-    applicant_type: 'E-Kitap Talebi' 
-  };
-  
-  try {
-    var sb = getSB();
-    if (sb) {
-      var res = await sb.from('leads').insert([payload]);
-      if (res.error) throw res.error;
-      
-      // Mark as captured
-      localStorage.setItem(EMAIL_KEY, 'true');
-      
-      // Success feedback
-      if (btn) {
-        btn.textContent = '✅ BAŞARILI';
-        btn.style.backgroundColor = '#10b981'; // Success green
-      }
-      
-      // Delay before closing
-      setTimeout(function() {
-        var modal = document.getElementById('emailModal');
-        if (modal) modal.hidden = true;
-      }, 1200);
-      
-    } else { throw new Error('No SB'); }
-  } catch (err) { 
-    console.error(err); 
-    alert('Hata oluştu. Lütfen tekrar deneyin.'); 
-    if (btn) { btn.disabled = false; btn.textContent = 'Hemen PDF\'i Gönder'; } 
-  }
-}
-
 // 6. BOOT & SLIDER
 function boot() {
   console.log("BrainFit: Booting...");
@@ -277,16 +232,6 @@ function boot() {
   var ph = document.getElementById('phoneInput');
   if (ph) ph.addEventListener('input', function(e) { e.target.value = formatPh(e.target.value); });
   if (document.getElementById('leadForm')) document.getElementById('leadForm').addEventListener('submit', onFormSub);
-  if (document.getElementById('emailCaptureForm')) document.getElementById('emailCaptureForm').addEventListener('submit', onEmailCaptureSub);
-  
-  if (!localStorage.getItem(EMAIL_KEY)) {
-    setTimeout(function() { if (document.getElementById('emailModal')) document.getElementById('emailModal').hidden = false; }, 1500);
-  }
-  if (document.getElementById('modalClose')) document.getElementById('modalClose').onclick = function() { 
-    document.getElementById('emailModal').hidden = true; 
-    localStorage.setItem(EMAIL_KEY, 'true'); // Don't show again in this session/device
-  };
-
   // Video
   document.querySelectorAll('.video-thumb').forEach(function(el) {
     el.onclick = function(e) {
